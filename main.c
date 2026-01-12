@@ -1,25 +1,33 @@
 #include "utils.h"
 
 int main() {
-    int d = 10;
-    picture test = new_pic(d, d);
+    picture test_fig = new_pic(10, 10);
+    color blanc = {255, 255, 255}, rouge = {255, 0, 0}, bleu = {0, 0, 255};
+    color vert = {0, 255, 0}, magenta = {255, 0, 255};
+
+    for(int i=0; i<100; i++) test_fig.pixels[i] = blanc;
+
+    draw_line(test_fig, 2, 2, 7, 7, rouge);
+    draw_line(test_fig, 2, 7, 7, 2, bleu);
+    draw_line(test_fig, 1, 2, 1, 7, vert);
+    draw_line(test_fig, 8, 2, 8, 7, vert);
+    draw_line(test_fig, 2, 1, 7, 1, magenta);
+    draw_line(test_fig, 2, 8, 7, 8, magenta);
+
+    save_pic(test_fig, "test_ligne.ppm");
+    free(test_fig.pixels);
+
+    picture tri = new_pic(400, 350);
     color noir = {0, 0, 0};
-    color mauve = {200,70, 255};
+    color jaune = {255, 255, 0};
 
-    for (int y = 0; y < d; y++) {
-        for (int x = 0; x < d; x++) {
-            set_pixel(test, x, y, noir);
-        }
-    }
+    for(int i=0; i<400*350; i++) tri.pixels[i] = noir;
 
-    set_pixel(test, 0, 0, mauve);
-    set_pixel(test, d-1, 0, mauve);
-    set_pixel(test, 0, d-1, mauve);
-    set_pixel(test, d-1, d-1, mauve);
+    sierpinski(tri, 0, 349, 400, jaune);
 
-    save_pic(test, "test_10x10.ppm");
-    free(test.pixels);
+    save_pic(tri, "premier_triangle.ppm");
+    free(tri.pixels);
 
-    printf("Test 10x10 terminé.\n");
+    printf("Partie 2 terminée : Fichiers 'test_ligne.ppm' et 'premier_triangle.ppm' générées.\n");
     return 0;
 }

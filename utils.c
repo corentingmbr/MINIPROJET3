@@ -5,9 +5,8 @@ picture new_pic(int width, int height) {
     pic.width = width;
     pic.height = height;
     pic.pixels = (color *)malloc(width * height * sizeof(color));
-
     if (pic.pixels == NULL) {
-        printf("ERREUR : Allocation mémoire new_pic() \n");
+        fprintf(stderr, "Erreur d'allocation mémoire\n");
         exit(1);
     }
     return pic;
@@ -21,11 +20,39 @@ void set_pixel(picture pic, int x, int y, color c) {
 
 void save_pic(picture pic, const char *nom_fichier) {
     FILE *f = fopen(nom_fichier, "wb");
-    if (!f) {
-        printf("ERREUR : save_pic() %s\n", nom_fichier);
-        return;
-    }
+    if (!f) return;
     fprintf(f, "P6\n%d %d\n255\n", pic.width, pic.height);
     fwrite(pic.pixels, sizeof(color), pic.width * pic.height, f);
     fclose(f);
+}
+
+void draw_line(picture pic, int x1, int y1, int x2, int y2, color c) {
+    int dx = abs(x1 - x2); // abs donne la VA
+    int dy = abs(y1 - y2);
+    int n = (dx > dy ? dx : dy) + 1;
+
+    for (int i = 0; i < n; i++) {
+        int px, py;
+        if (n > 1) {
+            px = x1 + i * (x2 - x1) / (n - 1); // On fait la Règle de trois pour trouver la position x et position y en fonction de l'avancement i dans la boucle et par rapport au nombre total de pas n-1
+            py = y1 + i * (y2 - y1) / (n - 1);
+        } else {
+            px = x1;
+            py = y1;
+        }
+        set_pixel(pic, px, py, c);
+    }
+}
+
+void sierpinski(picture pic, double x, double y, double taille, color c) {
+    int x1 = (int)x;
+    int y1 = (int)y;
+    int x2 = (int)(x + taille - 1);
+    int y2 = (int)y;
+    int x3 = (int)(x + taille / 2);
+    int y3 = (int)(y - (taille * sqrt(3) / 2.0));
+
+    draw_line(pic, x1, y1, x2, y2, c);
+    draw_line(pic, x2, y2, x3, y3, c);
+    draw_line(pic, x3, y3, x1, y1, c);
 }
