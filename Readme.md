@@ -18,6 +18,8 @@ Pour la définition des images.
 
 Image d'initialisation : [<span style="color:rgba(255,70,250,0.5)">test_10x10.ppm](test_10x10.ppm)
 
+---
+
 ## <span style="color:rgba(255,70,250,0.5)">Partie 2 : Tracé du Premier Triangle :
 
 Dans cette partie, on commence à implémenter les logiques Algorithmiques pour tracer les "diagonales" d'un carré suivant les consignes.  
@@ -27,4 +29,8 @@ Cette image est tracée en utilisant la fonction [`draw_line`](utils.c).
 Enfin, on implémente la possibilité de tracer notre premier triangle dee sierpinski à travers la fonciton : [`sierpinski`](utils.c).
 L'image de référence est la suivante : [<span style="color:rgba(255,70,250,0.5)">premier_triangle.ppm](premier_triangle.ppm)
 
+---
 
+## <span style="color:rgba(255,70,250,0.5)">Partie 3 : Application de la Récursivité pour le tracé :
+
+Comme son nom l'indique cette partie vise à l'implémentation de récursivité pour tracer de manière répétitive trois triangles pour n'en former qu'un tant que la taille 

@@ -6,7 +6,6 @@ picture new_pic(int width, int height) {
     pic.height = height;
     pic.pixels = (color *)malloc(width * height * sizeof(color));
     if (pic.pixels == NULL) {
-        fprintf(stderr, "Erreur d'allocation mémoire\n");
         exit(1);
     }
     return pic;
@@ -27,32 +26,41 @@ void save_pic(picture pic, const char *nom_fichier) {
 }
 
 void draw_line(picture pic, int x1, int y1, int x2, int y2, color c) {
-    int dx = abs(x1 - x2); // abs donne la VA
+    int dx = abs(x1 - x2);
     int dy = abs(y1 - y2);
     int n = (dx > dy ? dx : dy) + 1;
 
     for (int i = 0; i < n; i++) {
-        int px, py;
+        int px = x1, py = y1;
         if (n > 1) {
-            px = x1 + i * (x2 - x1) / (n - 1); // On fait la Règle de trois pour trouver la position x et position y en fonction de l'avancement i dans la boucle et par rapport au nombre total de pas n-1
+            px = x1 + i * (x2 - x1) / (n - 1);
             py = y1 + i * (y2 - y1) / (n - 1);
-        } else {
-            px = x1;
-            py = y1;
         }
         set_pixel(pic, px, py, c);
     }
 }
 
-void sierpinski(picture pic, double x, double y, double taille, color c) {
-    int x1 = (int)x;
-    int y1 = (int)y;
-    int x2 = (int)(x + taille - 1);
-    int y2 = (int)y;
-    int x3 = (int)(x + taille / 2);
-    int y3 = (int)(y - (taille * sqrt(3) / 2.0));
+void sierpinski(picture pic, double x, double y, double taille, color c, double seuil) {
+    if (taille < seuil) {
+        int x1 = (int)x;
+        int y1 = (int)y;
+        int x2 = (int)(x + taille - 1);
+        int y2 = (int)y;
+        int x3 = (int)(x + taille / 2);
+        int y3 = (int)(y - taille * sqrt(3) / 2.0);
 
-    draw_line(pic, x1, y1, x2, y2, c);
-    draw_line(pic, x2, y2, x3, y3, c);
-    draw_line(pic, x3, y3, x1, y1, c);
+        draw_line(pic, x1, y1, x2, y2, c);
+        draw_line(pic, x2, y2, x3, y3, c);
+        draw_line(pic, x3, y3, x1, y1, c);
+    } else {
+        double moitie = taille / 2.0;
+        double h_sub = (taille * sqrt(3)) / 4.0;
+
+        // Triangle bas-gauche
+        sierpinski(pic, x, y, moitie, c, seuil);
+        // Triangle bas-droite
+        sierpinski(pic, x + moitie, y, moitie, c, seuil);
+        // Triangle du haut
+        sierpinski(pic, x + taille / 4.0, y - h_sub, moitie, c, seuil);
+    }
 }
