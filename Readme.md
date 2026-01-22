@@ -33,4 +33,24 @@ L'image de référence est la suivante : [<span style="color:rgba(255,70,250,0.5
 
 ## <span style="color:rgba(255,70,250,0.5)">Partie 3 : Application de la Récursivité pour le tracé :
 
-Comme son nom l'indique cette partie vise à l'implémentation de récursivité pour tracer de manière répétitive trois triangles pour n'en former qu'un tant que la taille 
+Comme son nom l'indique cette partie vise à l'implémentation de récursivité pour tracer de manière répétitive trois triangles pour n'en former qu'un tant que la taille
+
+---
+
+## <span style="color:rgba(255,70,250,0.5)">Partie 4 : Un peu de couleur :
+
+J'ai ajouté un assombrissement progressif pour mettre en valeur la répétition infinie du motif. En calculant un ratio entre la taille actuelle et la taille d'origine, les détails les plus fins deviennent plus sombres, ce qui créer un effet de profondeur.
+
+- **Variante colorée** : [<span style="color:rgba(255,70,250,0.5)">sierpinski_classic.ppm](sierpinski_classic.ppm).
+
+---
+
+## <span style="color:rgba(255,70,250,0.5)">Partie 5 : Compréhension du phénomène :
+
+Pour tester la robustesse de ma logique d'héritage, j'ai remplacé le triangle par un motif de croix. On observe que la structure globale de Sierpiński reste inchangée, prouvant que les règles de récursion priment sur le dessin unitaire.
+
+- **Expérience visuelle** : [<span style="color:rgba(255,70,250,0.5)">sierpinski_pattern.ppm](sierpinski_pattern.ppm).
+
+---
+
+<span style="color:rgba(255,70,250,0.3)">*Fin du Fichier*

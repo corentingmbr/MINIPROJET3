@@ -5,9 +5,7 @@ picture new_pic(int width, int height) {
     pic.width = width;
     pic.height = height;
     pic.pixels = (color *)malloc(width * height * sizeof(color));
-    if (pic.pixels == NULL) {
-        exit(1);
-    }
+    if (pic.pixels == NULL) exit(1);
     return pic;
 }
 
@@ -29,7 +27,6 @@ void draw_line(picture pic, int x1, int y1, int x2, int y2, color c) {
     int dx = abs(x1 - x2);
     int dy = abs(y1 - y2);
     int n = (dx > dy ? dx : dy) + 1;
-
     for (int i = 0; i < n; i++) {
         int px = x1, py = y1;
         if (n > 1) {
@@ -40,27 +37,33 @@ void draw_line(picture pic, int x1, int y1, int x2, int y2, color c) {
     }
 }
 
-void sierpinski(picture pic, double x, double y, double taille, color c, double seuil) {
+void sierpinski(picture pic, double x, double y, double taille, double taille_origine, color c, double seuil, int motif) {
     if (taille < seuil) {
+        double ratio = 0.3 + 0.7 * (taille / taille_origine);
+        color current_c;
+        current_c.red   = (unsigned char)(c.red * ratio);
+        current_c.green = (unsigned char)(c.green * ratio);
+        current_c.blue  = (unsigned char)(c.blue * ratio);
+
         int x1 = (int)x;
         int y1 = (int)y;
         int x2 = (int)(x + taille - 1);
-        int y2 = (int)y;
-        int x3 = (int)(x + taille / 2);
-        int y3 = (int)(y - taille * sqrt(3) / 2.0);
+        int y_top = (int)(y - taille * sqrt(3) / 2.0);
 
-        draw_line(pic, x1, y1, x2, y2, c);
-        draw_line(pic, x2, y2, x3, y3, c);
-        draw_line(pic, x3, y3, x1, y1, c);
+        if (motif == 0) {
+            int x_mid = (int)(x + taille / 2.0);
+            draw_line(pic, x1, y1, x2, y1, current_c);
+            draw_line(pic, x2, y1, x_mid, y_top, current_c);
+            draw_line(pic, x_mid, y_top, x1, y1, current_c);
+        } else {
+            draw_line(pic, x1, y1, x2, y_top, current_c);
+            draw_line(pic, x2, y1, x1, y_top, current_c);
+        }
     } else {
         double moitie = taille / 2.0;
         double h_sub = (taille * sqrt(3)) / 4.0;
-
-        // Triangle bas-gauche
-        sierpinski(pic, x, y, moitie, c, seuil);
-        // Triangle bas-droite
-        sierpinski(pic, x + moitie, y, moitie, c, seuil);
-        // Triangle du haut
-        sierpinski(pic, x + taille / 4.0, y - h_sub, moitie, c, seuil);
+        sierpinski(pic, x, y, moitie, taille_origine, c, seuil, motif);
+        sierpinski(pic, x + moitie, y, moitie, taille_origine, c, seuil, motif);
+        sierpinski(pic, x + taille / 4.0, y - h_sub, moitie, taille_origine, c, seuil, motif);
     }
 }

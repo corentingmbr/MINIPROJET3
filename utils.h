@@ -23,6 +23,6 @@ void save_pic(picture pic, const char *nom_fichier);
 void set_pixel(picture pic, int x, int y, color c);
 void draw_line(picture pic, int x1, int y1, int x2, int y2, color c);
 
-void sierpinski(picture pic, double x, double y, double taille, color c, double seuil);
+void sierpinski(picture pic, double x, double y, double taille, double taille_origine, color c, double seuil, int motif);
 
 #endif
